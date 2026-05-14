@@ -16,6 +16,7 @@ public class SimpleTcpServer {
 
         while (true) {
             Socket clientSocket = serverSocket.accept(); // waits for a client
+            Socket clientSocket2 = serverSocket.accept();
             System.out.println("Client connected");
 
             BufferedReader in = new BufferedReader(
@@ -26,13 +27,25 @@ public class SimpleTcpServer {
                     clientSocket.getOutputStream(), true
             );
 
+            BufferedReader in2 = new BufferedReader(
+                    new InputStreamReader(clientSocket2.getInputStream())
+            );
+
+            PrintWriter out2 = new PrintWriter(
+                    clientSocket2.getOutputStream(), true
+            );
+
             String message;
             while ((message = in.readLine()) != null) {
                 System.out.println("Client says: " + message);
                 out.println("Server received: " + message);
+                out2.println("Client says:"+message);
             }
 
             clientSocket.close();
+            clientSocket2.close();
+            break;
         }
+
     }
 }
